@@ -34,7 +34,11 @@ class Settings:
         elif difficulty == 'medium':
             self.ship_speed = 2.0
             self.bullet_speed = 3.0
-            self.alien_speed = 2.0
+            self.alien_speed = 1.0
+        elif difficulty == 'hard':
+            self.ship_speed = 2.5
+            self.bullet_speed = 4.0
+            self.alien_speed = 1.5
 
         # fleet_direction of 1 represents right; -1 represents left.
         self.fleet_direction = 1
