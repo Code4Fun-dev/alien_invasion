@@ -36,8 +36,19 @@ class AlienInvasion:
         # Start Alien Invasion in an inactive state.
         self.game_active = False
 
-        # Make the Play button.
-        self.play_button = Button(self, "Play")
+        # Make the difficulty buttons.
+        self.easy_button = Button(self, "Easy")
+        self.medium_button = Button(self, "Medium")
+        self.hard_button = Button(self, "Hard")
+
+        # Shift the easy button up and the hard down
+        self.easy_button.rect.y -= int(self.easy_button.rect.height * 1.5)
+        self.easy_button.msg_image_rect.center = self.easy_button.rect.center
+
+        self.hard_button.rect.y += int(self.hard_button.rect.height * 1.5)
+        self.hard_button.msg_image_rect.center = self.hard_button.rect.center
+
+        
 
     def run_game(self):
         """Start the main loop for the game."""
@@ -66,11 +77,20 @@ class AlienInvasion:
                 self._check_play_button(mouse_pos)
 
     def _check_play_button(self, mouse_pos):
-        """Check if the player has clicked the play button."""
-        button_clicked = self.play_button.rect.collidepoint(mouse_pos)
-        if button_clicked and not self.game_active:
-            # Reset the game settings.
-            self._start_game()
+        """Check if the player has clicked the difficulty button."""
+        easy_clicked = self.easy_button.rect.collidepoint(mouse_pos)
+        medium_clicked = self.medium_button.rect.collidepoint(mouse_pos)
+        hard_clicked = self.hard_button.rect.collidepoint(mouse_pos)
+
+        if not self.game_active:
+            if easy_clicked:
+                self.settings.initialize_dynamic_settings('easy')
+                self._start_game()
+            elif medium_clicked:
+                self.settings.initialize_dynamic_settings('medium')
+            elif hard_clicked:
+                self.settings.initialize_dynamic_settings('hard')
+                self._start_game()
 
     def _check_keydown_events(self, event):
         """Respond to keypresses."""
@@ -83,6 +103,8 @@ class AlienInvasion:
         elif event.key == pygame.K_SPACE:
             self._fire_bullet()
         elif event.key == pygame.K_p and not self.game_active:
+            # Default to medium difficulty if they just press 'P'
+            self.settings.initialize_dynamic_settings('medium')
             self._start_game()
 
     def _check_keyup_events(self, event):
@@ -94,9 +116,7 @@ class AlienInvasion:
 
     def _start_game(self):
         """Start a new game when the player clicks Play or presses P."""
-        # Reset the game settings right here.
-        self.settings.initialize_dynamic_settings()
-        
+
         # Reset the game statistics.
         self.stats.reset_stats()
         self.game_active = True
@@ -233,9 +253,11 @@ class AlienInvasion:
         self.ship.blitme()
         self.aliens.draw(self.screen)
 
-        # Draw the play button if the game is inactive.
+        # Draw the play buttons if the game is inactive.
         if not self.game_active:
-            self.play_button.draw_button()
+            self.easy_button.draw_button()
+            self.medium_button.draw_button()
+            self.hard_button.draw_button()
 
         pygame.display.flip()
 
