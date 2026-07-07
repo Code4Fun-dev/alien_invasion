@@ -40,11 +40,11 @@ class Settings:
             self.bullet_speed = 4.0
             self.alien_speed = 1.5
 
-        # Scoring settings
-        self.alien_points = 50
-
         # fleet_direction of 1 represents right; -1 represents left.
         self.fleet_direction = 1
+
+        # Scoring settings
+        self.alien_points = 50
 
     def increase_speed(self):
         """Increase speed settings."""

@@ -122,6 +122,7 @@ class AlienInvasion:
 
         # Reset the game statistics.
         self.stats.reset_stats()
+        self.sb.prep_score()
         self.game_active = True
 
         # Get rid of any remaining  bullets and aliens.
@@ -146,11 +147,6 @@ class AlienInvasion:
         # Update bullet positions.
         self.bullets.update()
 
-        # Check for any bullets that have hit aliens.
-        # If so, get rid of the bullet and the alien.
-        collisions = pygame.sprite.groupcollide(
-            self.bullets, self.aliens,  True, True)
-        
         # Get rid of bullets that have disappeared.
         for bullet in self.bullets.copy():
             if bullet.rect.bottom <= 0:
