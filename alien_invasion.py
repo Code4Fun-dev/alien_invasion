@@ -93,6 +93,8 @@ class AlienInvasion:
                 self.settings.initialize_dynamic_settings('medium')
             elif hard_clicked:
                 self.settings.initialize_dynamic_settings('hard')
+                self.sb.prep_score()
+                self.sb.prep_level()
                 self._start_game()
 
     def _check_keydown_events(self, event):
@@ -171,6 +173,10 @@ class AlienInvasion:
             self.bullets.empty()
             self._create_fleet()
             self.settings.increase_speed()
+
+            # Increase level.
+            self.stats.level += 1
+            self.sb.prep_level()
 
     def _update_aliens(self):
         """Check if the fleet is at an edge, then update positions."""
