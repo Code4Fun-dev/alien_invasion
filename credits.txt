@@ -1,0 +1,5 @@
+Music Assets used in Alien Invasion:
+
+* "Retro Synthwave Loops" by Tomasz Kucza (Magnesus)
+  Source: https://opengameart.org/content/retro-synthwave-loops
+  License: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)

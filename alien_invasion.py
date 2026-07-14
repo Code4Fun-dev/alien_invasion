@@ -19,6 +19,14 @@ class AlienInvasion:
         pygame.init()
         self.clock = pygame.time.Clock()
         self.settings = Settings()
+        
+        # Initialize the mixer specifically for sounds and music.
+        pygame.mixer.init()
+        self.shoot_sound = pygame.mixer.Sound('sounds/laser.wav')
+        self.explosion_sound = pygame.mixer.Sound('sounds/explosion.wav')
+        
+        pygame.mixer.music.load('sounds/menu_music.ogg')
+        pygame.mixer.music.play(-1)
 
         self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         self.settings.screen_width = self.screen.get_rect().width
@@ -119,6 +127,23 @@ class AlienInvasion:
         elif event.key == pygame.K_LEFT or event.key == pygame.K_a:
             self.ship.moving_left = False
 
+    def _check_level_music(self):
+        """Check the current level and play the corresponding gameplay track."""
+        # Level 1 and 2:: Classic action vibe
+        if self.stats.level == 1:
+            track = 'sounds/hostile_territory-loop.ogg'
+        elif self.stats.level == 2:
+            track = 'sounds/going_undercover-loop.ogg'
+        elif self.stats.level == 3:
+            track = 'sounds/the_price_of_freedom-loop.ogg'
+        else:
+            track = 'sounds/shadow_operations-loop.ogg'
+        
+        # Only swap the music if it's not already playing!
+        # (This prevents the song from restarting from the beginning on every screen update)
+        pygame.mixer.music.load(track)
+        pygame.mixer.music.play(-1)
+        
     def _start_game(self):
         """Start a new game when the player clicks Play or presses P."""
 
@@ -138,11 +163,18 @@ class AlienInvasion:
         # Hide the mouse cursor.
         pygame.mouse.set_visible(False)
 
+        # Switch the music track!
+        pygame.mixer.music.stop() # Stop the menu music
+        self._check_level_music()
+
+
     def _fire_bullet(self):
         """Create a new bullet and add it to the bullets group."""
         if len(self.bullets) < self.settings.bullets_allowed:
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
+
+            self.shoot_sound.play()
     
     def _update_bullets(self):
         """Update the position of bullets and get rid of old bullets."""
@@ -168,6 +200,8 @@ class AlienInvasion:
             self.sb.prep_score()
             self.sb.check_high_score()
 
+            self.explosion_sound.play()
+
         if not self.aliens:
             self._new_level()
             
@@ -181,6 +215,9 @@ class AlienInvasion:
         # Increase level.
         self.stats.level += 1
         self.sb.prep_level()
+
+        # Update the background track to match the new level intensity.
+        self._check_level_music()
 
     def _update_aliens(self):
         """Check if the fleet is at an edge, then update positions."""
@@ -222,6 +259,11 @@ class AlienInvasion:
         else:
             self.game_active = False
             pygame.mouse.set_visible(True)
+
+            # Switch back to the menu theme
+            pygame.mixer.music.stop()
+            pygame.mixer.music.load('sounds/menu_music.ogg')
+            pygame.mixer.music.play(-1)
 
     def _create_fleet(self):
         """Create the fleet of aliens."""
