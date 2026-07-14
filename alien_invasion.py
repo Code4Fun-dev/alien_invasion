@@ -49,9 +49,7 @@ class AlienInvasion:
         self.easy_button.msg_image_rect.center = self.easy_button.rect.center
 
         self.hard_button.rect.y += int(self.hard_button.rect.height * 1.5)
-        self.hard_button.msg_image_rect.center = self.hard_button.rect.center
-
-        
+        self.hard_button.msg_image_rect.center = self.hard_button.rect.center 
 
     def run_game(self):
         """Start the main loop for the game."""
@@ -95,10 +93,9 @@ class AlienInvasion:
             elif hard_clicked:
                 self.settings.initialize_dynamic_settings('hard')
             
-            self.sb.prep_score()
-            self.sb.prep_level()
+            self.sb.prep_images()
+
             self._start_game()
-            self.sb.prep_ships()
 
     def _check_keydown_events(self, event):
         """Respond to keypresses."""
@@ -127,7 +124,7 @@ class AlienInvasion:
 
         # Reset the game statistics.
         self.stats.reset_stats()
-        self.sb.prep_score()
+        self.sb.prep_images()
         self.game_active = True
 
         # Get rid of any remaining  bullets and aliens.
@@ -172,14 +169,18 @@ class AlienInvasion:
             self.sb.check_high_score()
 
         if not self.aliens:
-            # Destroy existing bullets and create new fleet.
-            self.bullets.empty()
-            self._create_fleet()
-            self.settings.increase_speed()
+            self._new_level()
+            
+    def _new_level(self):
+        """Start a new game when the fleet of aliens has been destroyed."""
+        # Destroy existing bullets and create new fleet.
+        self.bullets.empty()
+        self._create_fleet()
+        self.settings.increase_speed()
 
-            # Increase level.
-            self.stats.level += 1
-            self.sb.prep_level()
+        # Increase level.
+        self.stats.level += 1
+        self.sb.prep_level()
 
     def _update_aliens(self):
         """Check if the fleet is at an edge, then update positions."""
