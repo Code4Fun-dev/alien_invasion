@@ -1,3 +1,4 @@
+import os
 import sys
 from time import sleep
 
@@ -22,10 +23,10 @@ class AlienInvasion:
         
         # Initialize the mixer specifically for sounds and music.
         pygame.mixer.init()
-        self.shoot_sound = pygame.mixer.Sound('sounds/laser.wav')
-        self.explosion_sound = pygame.mixer.Sound('sounds/explosion.wav')
+        self.shoot_sound = pygame.mixer.Sound(resource_path('sounds/laser.wav'))
+        self.explosion_sound = pygame.mixer.Sound(resource_path('sounds/explosion.wav'))
         
-        pygame.mixer.music.load('sounds/menu_music.ogg')
+        pygame.mixer.music.load(resource_path('sounds/menu_music.ogg'))
         pygame.mixer.music.play(-1)
 
         self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
@@ -141,7 +142,7 @@ class AlienInvasion:
         
         # Only swap the music if it's not already playing!
         # (This prevents the song from restarting from the beginning on every screen update)
-        pygame.mixer.music.load(track)
+        pygame.mixer.music.load(resource_path(track))
         pygame.mixer.music.play(-1)
         
     def _start_game(self):
@@ -262,7 +263,7 @@ class AlienInvasion:
 
             # Switch back to the menu theme
             pygame.mixer.music.stop()
-            pygame.mixer.music.load('sounds/menu_music.ogg')
+            pygame.mixer.music.load(resource_path('sounds/menu_music.ogg'))
             pygame.mixer.music.play(-1)
 
     def _create_fleet(self):
@@ -321,6 +322,11 @@ class AlienInvasion:
             self.hard_button.draw_button()
 
         pygame.display.flip()
+
+def resource_path(relative_path):
+    """Get absolute path to resource, works for dev and for PyInstaller."""
+    base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)
 
 if __name__ == '__main__':
     # Make a game instance, and run the game.

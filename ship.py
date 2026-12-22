@@ -1,3 +1,6 @@
+import os
+import sys
+
 import pygame
 from pygame.sprite import Sprite
 
@@ -12,7 +15,7 @@ class Ship(Sprite):
         self.screen_rect = ai_game.screen.get_rect()
 
         # Load the ship image and get its rect.
-        self.image = pygame.image.load('images/ship.bmp')
+        self.image = pygame.image.load(resource_path('images/ship.bmp'))
         self.rect = self.image.get_rect()
 
         # Start each new ship at the bottom center of the screen.
@@ -44,3 +47,8 @@ class Ship(Sprite):
     def blitme(self):
         """Draw the ship at its current location."""
         self.screen.blit(self.image, self.rect)
+
+def resource_path(relative_path):
+    """Get absolute path to resource, works for dev and for PyInstaller."""
+    base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)

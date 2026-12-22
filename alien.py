@@ -1,3 +1,6 @@
+import os
+import sys
+
 import pygame
 from pygame.sprite import Sprite
 
@@ -11,7 +14,7 @@ class Alien(Sprite):
         self.settings = ai_game.settings
 
         # Load the alien image and set its rect attribute.
-        self.image = pygame.image.load('images/alien.bmp')
+        self.image = pygame.image.load(resource_path('images/alien.bmp'))
         self.rect = self.image.get_rect()
 
         # Start each new alien near the top left of the screen.
@@ -30,3 +33,8 @@ class Alien(Sprite):
         """Move the alien right or left."""
         self.x += self.settings.alien_speed * self.settings.fleet_direction
         self.rect.x = self.x
+
+def resource_path(relative_path):
+    """Get absolute path to resource, works for dev and for PyInstaller."""
+    base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)
