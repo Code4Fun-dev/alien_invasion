@@ -1,4 +1,13 @@
+import os
+from pathlib import Path
 import json
+
+
+def get_save_path():
+    save_dir = Path(os.getenv('APPDATA', Path.home())) / 'AlienInvasion'
+    save_dir.mkdir(exist_ok=True)
+    return save_dir / 'high_score.json'
+
 
 class GameStats:
     """Track statistics for Alien Invasion."""
@@ -14,19 +23,19 @@ class GameStats:
     def _load_high_score(self):
         """Load high score from a file, or return 0 if the file doesn`t exist."""
         try:
-            with open('high_score.json', 'r') as f:
+            with open(get_save_path(), 'r') as f:
                 return json.load(f)
-        except FileNotFoundError:
+        except (FileNotFoundError, ValueError):
             # First time playing, no file exists yet.
             return 0
-        
-    def save_high_score(self):
-        with open('high_score.json', 'w') as f:
-            json.dump(self.high_score, f)
 
+    def save_high_score(self):
+        with open(get_save_path(), 'w') as f:
+            json.dump(self.high_score, f)
 
     def reset_stats(self):
         """Initialize statistics that can change during the game."""
         self.ships_left = self.settings.ship_limit
         self.score = 0
         self.level = 1
+        
